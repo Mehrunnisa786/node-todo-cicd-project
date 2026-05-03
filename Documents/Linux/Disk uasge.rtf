@@ -1,0 +1,27 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;\f1\fnil\fcharset0 Menlo-Bold;}
+{\colortbl;\red255\green255\blue255;\red116\green215\blue217;\red25\green29\blue39;\red224\green224\blue224;
+\red254\green205\blue206;\red222\green190\blue95;\red199\green111\blue223;\red81\green206\blue255;}
+{\*\expandedcolortbl;;\cssrgb\c51777\c86773\c87980;\csgenericrgb\c9839\c11388\c15260\c95000;\csgenericrgb\c87761\c87761\c87761;
+\cspthree\c97456\c84897\c84614;\cssrgb\c89804\c78431\c44706;\cssrgb\c82745\c53725\c89804;\cspthree\c50081\c83271\c98297;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf2 \cb3 \CocoaLigature0 #!/bin/bash\cf4 \
+\
+df \cf5 -h\cf4  | awk \cf6 '\cf7 \{print $5 " " $1\}\cf6 '\cf4 | \cf6 while read output;\cf4 \
+\cf6 do\cf4 \
+\cf2 #echo "Disk Detail:  $output"\cf4 \
+
+\f1\b \cf2 USAGE
+\f0\b0 \cf4 =\cf8 $(\cf6 echo\cf7  \cf8 $output\cf7  \cf6 |\cf5  awk \cf6 '\cf7 \{print $1\}\cf6 '\cf5  \cf6 |\cf5  cut -d\cf6 '\cf7 %\cf6 '\cf5  -f1\cf8 )\cf4 \
+
+\f1\b \cf2 file_sys
+\f0\b0 \cf4 =\cf8 $(\cf6 echo\cf7  \cf8 $output\cf7  \cf6 |\cf5  awk \cf6 '\cf7 \{print $2\}\cf6 '\cf8 )\cf4 \
+\cf2 #echo $USAGE\cf4 \
+\cf6 if [\cf4  \cf8 $USAGE\cf4  \cf6 -ge\cf4  \cf7 25\cf4  \cf6 ]\cf4 \
+\cf6 then\cf4 \
+        \cf6 echo\cf7  \cf6 "\cf7 CRITICAL for \cf8 $file_sys\cf6 "\cf4 \
+\cf6 fi\cf4 \
+\cf6 done\cf4 \
+}
